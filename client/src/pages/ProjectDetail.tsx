@@ -277,8 +277,8 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className={cn("relative py-20 bg-gradient-to-br", project.color)}>
-        <div className="container">
+      <div className={cn("relative py-12 sm:py-16 md:py-20 bg-gradient-to-br", project.color)}>
+        <div className="container px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -286,22 +286,23 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
           >
             <Button
               variant="ghost"
-              className="mb-6"
+              size="sm"
+              className="mb-4 sm:mb-6 -ml-2"
               onClick={() => setLocation("/")}
             >
-              <ArrowLeft className="w-4 h-4 mr-2" />
+              <ArrowLeft className="w-4 h-4 mr-1.5 sm:mr-2" />
               Back to Portfolio
             </Button>
 
-            <Badge className="mb-4">{project.categoryLabel}</Badge>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">{project.title}</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
+            <Badge className="mb-3 sm:mb-4 text-xs sm:text-sm">{project.categoryLabel}</Badge>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4">{project.title}</h1>
+            <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl">
               {project.fullDescription}
             </p>
 
-            <div className="flex flex-wrap gap-2 mt-6">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2 mt-4 sm:mt-6">
               {project.tags.map((tag) => (
-                <Badge key={tag} variant="outline" className="bg-background/50">
+                <Badge key={tag} variant="outline" className="bg-background/50 text-xs sm:text-sm">
                   {tag}
                 </Badge>
               ))}
@@ -311,20 +312,20 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
       </div>
 
       {/* Metrics */}
-      <div className="container -mt-8">
+      <div className="container px-4 sm:px-6 -mt-6 sm:-mt-8">
         <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           {project.metrics.map((metric) => (
             <Card key={metric.label} className="bg-card border-border/50">
-              <CardContent className="p-6 text-center">
-                <div className="text-2xl md:text-3xl font-bold text-primary">
+              <CardContent className="p-3 sm:p-4 md:p-6 text-center">
+                <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-primary">
                   {metric.value}
                 </div>
-                <div className="text-sm text-muted-foreground mt-1">
+                <div className="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1">
                   {metric.label}
                 </div>
               </CardContent>
@@ -334,18 +335,18 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
       </div>
 
       {/* Content */}
-      <div className="container py-16">
-        <div className="grid lg:grid-cols-3 gap-12">
+      <div className="container px-4 sm:px-6 py-8 sm:py-12 md:py-16">
+        <div className="grid lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
           {/* Main content */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="lg:col-span-2 space-y-6 sm:space-y-8 md:space-y-12">
             <motion.section
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-2xl font-bold mb-4">The Challenge</h2>
-              <p className="text-muted-foreground">{project.challenge}</p>
+              <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">The Challenge</h2>
+              <p className="text-sm sm:text-base text-muted-foreground">{project.challenge}</p>
             </motion.section>
 
             <Separator />
@@ -356,8 +357,8 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-2xl font-bold mb-4">The Approach</h2>
-              <p className="text-muted-foreground">{project.approach}</p>
+              <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">The Approach</h2>
+              <p className="text-sm sm:text-base text-muted-foreground">{project.approach}</p>
             </motion.section>
 
             <Separator />
@@ -368,8 +369,8 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-2xl font-bold mb-4">The Solution</h2>
-              <p className="text-muted-foreground">{project.solution}</p>
+              <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">The Solution</h2>
+              <p className="text-sm sm:text-base text-muted-foreground">{project.solution}</p>
             </motion.section>
 
             <Separator />
@@ -380,12 +381,12 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-2xl font-bold mb-4">Key Results</h2>
-              <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Key Results</h2>
+              <div className="space-y-2 sm:space-y-3">
                 {project.results.map((result, index) => (
-                  <div key={index} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">{result}</span>
+                  <div key={index} className="flex items-start gap-2 sm:gap-3">
+                    <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0 mt-0.5" />
+                    <span className="text-sm sm:text-base text-muted-foreground">{result}</span>
                   </div>
                 ))}
               </div>
@@ -393,7 +394,7 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -401,9 +402,9 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
               transition={{ duration: 0.6 }}
             >
               <Card className="bg-card/50 border-border/50">
-                <CardContent className="p-6">
-                  <h3 className="font-semibold mb-4">Tools & Technologies</h3>
-                  <div className="flex flex-wrap gap-2">
+                <CardContent className="p-4 sm:p-6">
+                  <h3 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Tools & Technologies</h3>
+                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
                     {project.tools.map((tool) => (
                       <Badge key={tool} variant="secondary">
                         {tool}
@@ -421,9 +422,9 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">
-                <CardContent className="p-6">
-                  <h3 className="font-semibold mb-4">Interested in Similar Work?</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
+                <CardContent className="p-4 sm:p-6">
+                  <h3 className="font-semibold mb-3 sm:mb-4 text-sm sm:text-base">Interested in Similar Work?</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
                     Let's discuss how I can help with your data analytics needs.
                   </p>
                   <div className="space-y-2">
@@ -445,7 +446,7 @@ export default function ProjectDetail({ id }: ProjectDetailProps) {
       </div>
 
       {/* Back to projects */}
-      <div className="container pb-16">
+      <div className="container px-4 sm:px-6 pb-10 sm:pb-12 md:pb-16">
         <Button variant="outline" className="bg-transparent" onClick={() => setLocation("/#projects")}>
           <ArrowLeft className="w-4 h-4 mr-2" />
           View All Projects

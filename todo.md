@@ -36,3 +36,13 @@
 - [x] JavaScript/TypeScript
 - [x] Python for data analysis
 - [x] QGIS for geospatial analysis
+
+## Mobile Responsiveness Optimization
+- [x] Fix hero section text sizes and spacing for mobile
+- [x] Optimize navigation for smaller screens
+- [x] Adjust about section layout for mobile
+- [x] Fix skills section cards and tabs for mobile
+- [x] Optimize projects grid for mobile devices
+- [x] Fix contact section form layout for mobile
+- [x] Optimize project detail page for mobile
+- [x] Ensure footer is mobile-friendly

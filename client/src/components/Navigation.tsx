@@ -50,17 +50,17 @@ export function Navigation() {
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled ? "glass py-3" : "bg-transparent py-5"
+        isScrolled ? "glass py-2 sm:py-3" : "bg-transparent py-3 sm:py-5"
       )}
     >
-      <div className="container flex items-center justify-between">
+      <div className="container flex items-center justify-between px-4 sm:px-6">
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             scrollToSection("#home");
           }}
-          className="text-xl font-bold tracking-tight"
+          className="text-lg sm:text-xl font-bold tracking-tight"
         >
           <span className="text-primary">Data</span>
           <span className="text-foreground">Analyst</span>
@@ -108,14 +108,15 @@ export function Navigation() {
 
       {/* Mobile Navigation */}
       {isMobileMenuOpen && (
-        <div className="md:hidden glass mt-2 mx-4 rounded-lg p-4">
-          <div className="flex flex-col gap-2">
+        <div className="md:hidden glass mt-2 mx-3 sm:mx-4 rounded-lg p-3 sm:p-4">
+          <div className="flex flex-col gap-1 sm:gap-2">
             {navLinks.map((link) => (
               <Button
                 key={link.href}
                 variant="ghost"
+                size="sm"
                 className={cn(
-                  "justify-start text-sm font-medium",
+                  "justify-start text-sm font-medium h-9",
                   activeSection === link.href.slice(1)
                     ? "text-primary"
                     : "text-muted-foreground"
@@ -126,6 +127,7 @@ export function Navigation() {
               </Button>
             ))}
             <Button
+              size="sm"
               className="mt-2"
               onClick={() => scrollToSection("#contact")}
             >

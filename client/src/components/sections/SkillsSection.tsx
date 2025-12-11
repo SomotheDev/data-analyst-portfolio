@@ -52,7 +52,7 @@ export function SkillsSection() {
     <section id="skills" className="section-padding">
       <div className="container">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16 px-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -61,10 +61,10 @@ export function SkillsSection() {
           <span className="text-primary font-medium text-sm uppercase tracking-wider">
             Expertise
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 sm:mt-3 mb-3 sm:mb-4">
             Skills & Competencies
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
             A unique blend of financial knowledge and technical proficiency 
             enabling comprehensive data analysis solutions.
           </p>
@@ -77,15 +77,15 @@ export function SkillsSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <Tabs defaultValue="technical" className="w-full">
-            <TabsList className="grid w-full max-w-md mx-auto grid-cols-3 mb-8">
-              <TabsTrigger value="technical">Technical</TabsTrigger>
-              <TabsTrigger value="analytics">Analytics</TabsTrigger>
-              <TabsTrigger value="finance">Finance</TabsTrigger>
+            <TabsList className="grid w-full max-w-xs sm:max-w-md mx-auto grid-cols-3 mb-6 sm:mb-8">
+              <TabsTrigger value="technical" className="text-xs sm:text-sm">Technical</TabsTrigger>
+              <TabsTrigger value="analytics" className="text-xs sm:text-sm">Analytics</TabsTrigger>
+              <TabsTrigger value="finance" className="text-xs sm:text-sm">Finance</TabsTrigger>
             </TabsList>
 
             {Object.entries(skillCategories).map(([key, category]) => (
               <TabsContent key={key} value={key}>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {category.skills.map((skill, index) => (
                     <motion.div
                       key={skill.name}
@@ -94,24 +94,24 @@ export function SkillsSection() {
                       transition={{ duration: 0.4, delay: index * 0.1 }}
                     >
                       <Card className="bg-card/50 border-border/50 hover:border-primary/30 transition-all hover:shadow-lg hover:shadow-primary/5">
-                        <CardContent className="p-6">
-                          <div className="flex items-start gap-4 mb-4">
-                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                              <skill.icon className="w-5 h-5 text-primary" />
+                        <CardContent className="p-4 sm:p-6">
+                          <div className="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
+                            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                              <skill.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-semibold mb-1">{skill.name}</h4>
+                              <h4 className="font-semibold mb-1 text-sm sm:text-base">{skill.name}</h4>
                               <p className="text-xs text-muted-foreground line-clamp-2">
                                 {skill.description}
                               </p>
                             </div>
                           </div>
                           <div className="space-y-2">
-                            <div className="flex justify-between text-sm">
+                            <div className="flex justify-between text-xs sm:text-sm">
                               <span className="text-muted-foreground">Proficiency</span>
                               <span className="text-primary font-medium">{skill.level}%</span>
                             </div>
-                            <Progress value={skill.level} className="h-2" />
+                            <Progress value={skill.level} className="h-1.5 sm:h-2" />
                           </div>
                         </CardContent>
                       </Card>
@@ -125,14 +125,14 @@ export function SkillsSection() {
 
         {/* Certifications badges */}
         <motion.div
-          className="mt-16 text-center"
+          className="mt-10 sm:mt-12 md:mt-16 text-center px-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <h3 className="text-lg font-semibold mb-6">Certifications & Credentials</h3>
-          <div className="flex flex-wrap justify-center gap-4">
+          <h3 className="text-base sm:text-lg font-semibold mb-4 sm:mb-6">Certifications & Credentials</h3>
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-4">
             {[
               { name: "FPWM", full: "Financial Planning & Wealth Management" },
               { name: "FMVA", full: "Financial Modeling & Valuation Analyst" },
@@ -140,9 +140,9 @@ export function SkillsSection() {
             ].map((cert) => (
               <div
                 key={cert.name}
-                className="group relative px-6 py-3 bg-gradient-to-r from-primary/10 to-accent/10 rounded-full border border-primary/20 hover:border-primary/40 transition-colors cursor-default"
+                className="group relative px-4 py-2 sm:px-6 sm:py-3 bg-gradient-to-r from-primary/10 to-accent/10 rounded-full border border-primary/20 hover:border-primary/40 transition-colors cursor-default"
               >
-                <span className="font-semibold text-primary">{cert.name}</span>
+                <span className="font-semibold text-primary text-sm sm:text-base">{cert.name}</span>
                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-1 bg-popover text-popover-foreground text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap border border-border shadow-lg">
                   {cert.full}
                 </div>

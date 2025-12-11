@@ -36,7 +36,7 @@ export function AboutSection() {
     <section id="about" className="section-padding bg-secondary/30">
       <div className="container">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16 px-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -45,16 +45,16 @@ export function AboutSection() {
           <span className="text-primary font-medium text-sm uppercase tracking-wider">
             About Me
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 sm:mt-3 mb-3 sm:mb-4">
             Finance Professional Turned Data Analyst
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
             Bridging the gap between financial expertise and technical innovation 
             to deliver comprehensive data-driven solutions.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-start">
           {/* Story */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -63,9 +63,9 @@ export function AboutSection() {
             transition={{ duration: 0.6 }}
           >
             <Card className="bg-card/50 border-border/50">
-              <CardContent className="p-8">
-                <h3 className="text-xl font-semibold mb-4">My Journey</h3>
-                <div className="space-y-4 text-muted-foreground">
+              <CardContent className="p-4 sm:p-6 md:p-8">
+                <h3 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">My Journey</h3>
+                <div className="space-y-3 sm:space-y-4 text-sm sm:text-base text-muted-foreground">
                   <p>
                     With a strong foundation in finance from my postgraduate studies, 
                     I discovered a passion for leveraging data to solve complex business 
@@ -89,7 +89,7 @@ export function AboutSection() {
           </motion.div>
 
           {/* Education & Certifications */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {education.map((item, index) => (
               <motion.div
                 key={item.title}
@@ -99,17 +99,17 @@ export function AboutSection() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <Card className="bg-card/50 border-border/50 hover:border-primary/30 transition-colors">
-                  <CardContent className="p-6">
-                    <div className="flex gap-4">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex gap-3 sm:gap-4">
                       <div className="flex-shrink-0">
-                        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                          <item.icon className="w-6 h-6 text-primary" />
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                          <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                         </div>
                       </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">{item.title}</h4>
-                        <p className="text-sm text-primary mb-2">{item.institution}</p>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-semibold mb-1 text-sm sm:text-base">{item.title}</h4>
+                        <p className="text-xs sm:text-sm text-primary mb-1 sm:mb-2">{item.institution}</p>
+                        <p className="text-xs sm:text-sm text-muted-foreground">{item.description}</p>
                       </div>
                     </div>
                   </CardContent>
@@ -126,16 +126,16 @@ export function AboutSection() {
                 transition={{ duration: 0.6, delay: (education.length + index) * 0.1 }}
               >
                 <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
-                  <CardContent className="p-6">
-                    <div className="flex gap-4">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex gap-3 sm:gap-4">
                       <div className="flex-shrink-0">
-                        <div className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
-                          <item.icon className="w-6 h-6 text-primary" />
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+                          <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                         </div>
                       </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">{item.title}</h4>
-                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="font-semibold mb-1 text-sm sm:text-base">{item.title}</h4>
+                        <p className="text-xs sm:text-sm text-muted-foreground">{item.description}</p>
                       </div>
                     </div>
                   </CardContent>

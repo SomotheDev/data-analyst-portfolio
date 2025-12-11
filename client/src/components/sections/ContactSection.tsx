@@ -79,7 +79,7 @@ export function ContactSection() {
     <section id="contact" className="section-padding">
       <div className="container">
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-8 sm:mb-12 md:mb-16 px-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -88,16 +88,16 @@ export function ContactSection() {
           <span className="text-primary font-medium text-sm uppercase tracking-wider">
             Contact
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 sm:mt-3 mb-3 sm:mb-4">
             Let's Work Together
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
             Have a project in mind or want to discuss data analytics opportunities? 
             I'd love to hear from you.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
+        <div className="grid lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-12">
           {/* Contact Info */}
           <motion.div
             className="lg:col-span-2 space-y-6"
@@ -106,19 +106,19 @@ export function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="space-y-4">
-              <h3 className="text-xl font-semibold flex items-center gap-2">
-                <MessageSquare className="w-5 h-5 text-primary" />
+            <div className="space-y-3 sm:space-y-4">
+              <h3 className="text-lg sm:text-xl font-semibold flex items-center gap-2">
+                <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                 Get in Touch
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-sm sm:text-base text-muted-foreground">
                 Whether you need help with data analysis, financial modeling, 
                 or building data-driven applications, I'm here to help transform 
                 your data into actionable insights.
               </p>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {contactInfo.map((item, index) => (
                 <motion.div
                   key={item.label}
@@ -132,26 +132,26 @@ export function ContactSection() {
                       href={item.href}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover:border-primary/30 transition-colors group"
+                      className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg bg-card/50 border border-border/50 hover:border-primary/30 transition-colors group"
                     >
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <item.icon className="w-5 h-5 text-primary" />
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors flex-shrink-0">
+                        <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                       </div>
-                      <div>
-                        <div className="text-sm text-muted-foreground">{item.label}</div>
-                        <div className="font-medium group-hover:text-primary transition-colors">
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs sm:text-sm text-muted-foreground">{item.label}</div>
+                        <div className="font-medium group-hover:text-primary transition-colors text-sm sm:text-base truncate">
                           {item.value}
                         </div>
                       </div>
                     </a>
                   ) : (
-                    <div className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50">
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <item.icon className="w-5 h-5 text-primary" />
+                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg bg-card/50 border border-border/50">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                        <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                       </div>
-                      <div>
-                        <div className="text-sm text-muted-foreground">{item.label}</div>
-                        <div className="font-medium">{item.value}</div>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs sm:text-sm text-muted-foreground">{item.label}</div>
+                        <div className="font-medium text-sm sm:text-base">{item.value}</div>
                       </div>
                     </div>
                   )}
@@ -169,11 +169,11 @@ export function ContactSection() {
             transition={{ duration: 0.6 }}
           >
             <Card className="bg-card/50 border-border/50">
-              <CardContent className="p-6 md:p-8">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="name">Name</Label>
+              <CardContent className="p-4 sm:p-6 md:p-8">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                  <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <Label htmlFor="name" className="text-sm">Name</Label>
                       <Input
                         id="name"
                         name="name"
@@ -184,8 +184,8 @@ export function ContactSection() {
                         className="bg-background/50"
                       />
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email</Label>
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <Label htmlFor="email" className="text-sm">Email</Label>
                       <Input
                         id="email"
                         name="email"
@@ -199,8 +199,8 @@ export function ContactSection() {
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label htmlFor="subject" className="text-sm">Subject</Label>
                     <Input
                       id="subject"
                       name="subject"
@@ -212,8 +212,8 @@ export function ContactSection() {
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <Label htmlFor="message" className="text-sm">Message</Label>
                     <Textarea
                       id="message"
                       name="message"
@@ -221,7 +221,7 @@ export function ContactSection() {
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      rows={5}
+                        rows={4}
                       className="bg-background/50 resize-none"
                     />
                   </div>

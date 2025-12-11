@@ -25,8 +25,8 @@ export function Footer() {
 
   return (
     <footer className="bg-card/50 border-t border-border/50">
-      <div className="container py-12">
-        <div className="grid md:grid-cols-3 gap-8 items-center">
+      <div className="container py-8 sm:py-10 md:py-12 px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center text-center md:text-left">
           {/* Brand */}
           <div>
             <a
@@ -35,23 +35,23 @@ export function Footer() {
                 e.preventDefault();
                 scrollToSection("#home");
               }}
-              className="text-xl font-bold tracking-tight"
+              className="text-lg sm:text-xl font-bold tracking-tight inline-block"
             >
               <span className="text-primary">Data</span>
               <span className="text-foreground">Analyst</span>
             </a>
-            <p className="text-sm text-muted-foreground mt-2">
+            <p className="text-xs sm:text-sm text-muted-foreground mt-2">
               Transforming data into strategic insights.
             </p>
           </div>
 
           {/* Navigation */}
-          <div className="flex flex-wrap justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
             {navLinks.map((link) => (
               <button
                 key={link.href}
                 onClick={() => scrollToSection(link.href)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
               </button>
@@ -59,24 +59,24 @@ export function Footer() {
           </div>
 
           {/* Social Links */}
-          <div className="flex justify-center md:justify-end gap-4">
+          <div className="flex justify-center md:justify-end gap-3 sm:gap-4">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-lg bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                 aria-label={social.label}
               >
-                <social.icon className="w-5 h-5" />
+                <social.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
             ))}
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-border/50 text-center">
-          <p className="text-sm text-muted-foreground">
+        <div className="mt-6 sm:mt-8 pt-6 sm:pt-8 border-t border-border/50 text-center">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             © {new Date().getFullYear()} Data Analyst Portfolio. All rights reserved.
           </p>
         </div>

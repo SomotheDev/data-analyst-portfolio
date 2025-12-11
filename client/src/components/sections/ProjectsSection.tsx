@@ -149,7 +149,7 @@ export function ProjectsSection() {
     <section id="projects" className="section-padding bg-secondary/30">
       <div className="container">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-10 md:mb-12 px-2"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -158,10 +158,10 @@ export function ProjectsSection() {
           <span className="text-primary font-medium text-sm uppercase tracking-wider">
             Portfolio
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mt-2 sm:mt-3 mb-3 sm:mb-4">
             Featured Projects
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
             A selection of data analytics projects spanning business intelligence, 
             marketing optimization, product strategy, and financial analysis.
           </p>
@@ -169,7 +169,7 @@ export function ProjectsSection() {
 
         {/* Category filters */}
         <motion.div
-          className="flex flex-wrap justify-center gap-2 mb-12"
+          className="flex overflow-x-auto pb-2 sm:pb-0 sm:flex-wrap sm:justify-center gap-2 mb-8 sm:mb-10 md:mb-12 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-hide"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -179,20 +179,22 @@ export function ProjectsSection() {
             <Button
               key={cat.id}
               variant={activeCategory === cat.id ? "default" : "outline"}
+              size="sm"
               className={cn(
-                "gap-2",
+                "gap-1.5 sm:gap-2 whitespace-nowrap flex-shrink-0 text-xs sm:text-sm",
                 activeCategory !== cat.id && "bg-transparent"
               )}
               onClick={() => setActiveCategory(cat.id)}
             >
-              <cat.icon className="w-4 h-4" />
-              {cat.label}
+              <cat.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="hidden xs:inline sm:inline">{cat.label}</span>
+              <span className="xs:hidden sm:hidden">{cat.id === "all" ? "All" : cat.label.split(" ")[0]}</span>
             </Button>
           ))}
         </motion.div>
 
         {/* Projects grid */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {filteredProjects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -208,58 +210,66 @@ export function ProjectsSection() {
                   {/* Gradient header */}
                   <div
                     className={cn(
-                      "h-32 bg-gradient-to-br flex items-center justify-center relative",
+                      "h-24 sm:h-32 bg-gradient-to-br flex items-center justify-center relative",
                       project.color
                     )}
                   >
-                    <project.icon className="w-12 h-12 text-foreground/20" />
-                    <div className="absolute top-4 right-4">
-                      <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm">
+                    <project.icon className="w-10 h-10 sm:w-12 sm:h-12 text-foreground/20" />
+                    <div className="absolute top-3 right-3 sm:top-4 sm:right-4">
+                      <Badge variant="secondary" className="bg-background/80 backdrop-blur-sm text-xs">
                         {categories.find((c) => c.id === project.category)?.label}
                       </Badge>
                     </div>
                   </div>
 
                   {/* Content */}
-                  <div className="p-6">
-                    <div className="flex items-start justify-between gap-4 mb-3">
-                      <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
+                  <div className="p-4 sm:p-6">
+                    <div className="flex items-start justify-between gap-2 sm:gap-4 mb-2 sm:mb-3">
+                      <h3 className="text-base sm:text-lg md:text-xl font-semibold group-hover:text-primary transition-colors line-clamp-2">
                         {project.title}
                       </h3>
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="flex-shrink-0 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity h-8 w-8"
                       >
                         <ArrowUpRight className="w-4 h-4" />
                       </Button>
                     </div>
 
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                    <p className="text-muted-foreground text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">
                       {project.description}
                     </p>
 
                     {/* Tags */}
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag) => (
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+                      {project.tags.slice(0, 3).map((tag) => (
                         <Badge
                           key={tag}
                           variant="outline"
-                          className="text-xs bg-transparent"
+                          className="text-[10px] sm:text-xs bg-transparent px-1.5 sm:px-2"
                         >
                           {tag}
                         </Badge>
                       ))}
+                      {project.tags.length > 3 && (
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] sm:text-xs bg-transparent px-1.5 sm:px-2"
+                        >
+                          +{project.tags.length - 3}
+                        </Badge>
+                      )}
                     </div>
 
                     {/* Metrics */}
-                    <div className="flex gap-6 pt-4 border-t border-border/50">
+                    <div className="flex gap-4 sm:gap-6 pt-3 sm:pt-4 border-t border-border/50">
                       {project.metrics.map((metric) => (
                         <div key={metric.label}>
-                          <div className="text-lg font-bold text-primary">
+                          <div className="text-base sm:text-lg font-bold text-primary">
                             {metric.value}
                           </div>
-                          <div className="text-xs text-muted-foreground">
+                          <div className="text-[10px] sm:text-xs text-muted-foreground">
                             {metric.label}
                           </div>
                         </div>
