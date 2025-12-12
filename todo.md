@@ -46,3 +46,7 @@
 - [x] Fix contact section form layout for mobile
 - [x] Optimize project detail page for mobile
 - [x] Ensure footer is mobile-friendly
+
+## GitHub Repository
+- [ ] Create new GitHub repository
+- [ ] Push all portfolio code to repository
